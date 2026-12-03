@@ -16,7 +16,16 @@ public class Day2 extends Aoc {
 
     @Override
     protected String part1(ArrayList<String> input) {
-        return String.valueOf("");
+        String program = "roygbv";
+        int position = 0;
+        int distance = 0;
+        for (char waypoint : input.get(0).toCharArray()) {
+            int next = program.indexOf(waypoint);
+            int steps = (next - position + program.length()) % program.length();
+            distance += steps == 0 ? program.length() : steps;
+            position = next;
+        }
+        return String.valueOf(distance);
     }
 
     @Override
